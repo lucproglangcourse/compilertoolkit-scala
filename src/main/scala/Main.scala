@@ -6,18 +6,21 @@ import com.monovore.decline.*
 import java.io.OutputStream
 import scala.io.Source
 
-object Main extends CommandApp(
-  name = "hello-ctk",
-  header = "simple test of decline",
-  main =
-    ( Opts.option[String]("greeting", help = "The desired greeting.", short = "g").withDefault("hello"),
-      Opts.flag("quiet", help = "Whether to be quiet.", short = "q").orFalse
-    ).mapN { (g, q) =>
-      println(s"g = $g, q = $q")
-      val (_, result) = SimpleInterpreter.interpret(Source.stdin, ())
-      println(s"result = $result")
-    }
-)
+object Main
+    extends CommandApp(
+      name = "hello-ctk",
+      header = "simple test of decline",
+      main = (
+        Opts
+          .option[String]("greeting", help = "The desired greeting.", short = "g")
+          .withDefault("hello"),
+        Opts.flag("quiet", help = "Whether to be quiet.", short = "q").orFalse
+      ).mapN { (g, q) =>
+        println(s"g = $g, q = $q")
+        val (_, result) = SimpleInterpreter.interpret(Source.stdin, ())
+        println(s"result = $result")
+      }
+    )
 
 trait Parser:
   type Cst
