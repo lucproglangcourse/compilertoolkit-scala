@@ -1,6 +1,6 @@
 package edu.luc.cs.laufer.cs382.ctk
 
-import org.scalatest.funsuite.AnyFunSuite
-
-class SimpleTest extends AnyFunSuite:
-  test("it works") { assert(true) }
+/** Provides the compiler toolkit's minimal test-discovery example. */
+class SimpleTest extends munit.FunSuite:
+  test("it works"):
+    assert(true)
